@@ -10,8 +10,7 @@
 #include <mm/core_memprot.h>
 #include <platform_config.h>
 #include <stdint.h>
-/* TODO(rcar_gen5 port): re-enable when 2af91cbdc is cherry-picked */
-#include <drivers/scif.h>
+#include <drivers/hscif.h>
 #include <drivers/gic.h>
 #include <sm/optee_smc.h>
 #include <tee/entry_fast.h>
@@ -51,7 +50,9 @@ register_phys_mem_pgdir(DEVICE0_TYPE, DEVICE0_PA_BASE, DEVICE0_SIZE);
 register_phys_mem_pgdir(DEVICE1_TYPE, DEVICE1_PA_BASE, DEVICE1_SIZE);
 #endif
 
-static struct scif_uart_data console_data __nex_bss;
+#ifdef CFG_SCIF
+static struct hscif_uart_data console_data __nex_bss;
+#endif
 
 #ifdef PRR_BASE
 uint32_t rcar_prr_value __nex_bss;
@@ -59,7 +60,7 @@ uint32_t rcar_prr_value __nex_bss;
 
 void plat_console_init(void)
 {
-	scif_uart_init(&console_data, CONSOLE_UART_START);
+	hscif_uart_init(&console_data, CONSOLE_UART_START);
 	register_serial_console(&console_data.chip);
 }
 
