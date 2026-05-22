@@ -87,7 +87,7 @@ void trace_ext_puts(const char *str)
 	was_contended = wait_if_trace_contended(&itr_status);
 
 #ifndef CFG_SCIF
-	if (mmu_enabled)
+	if (cpu_mmu_enabled())
 		cpu_spin_unlock(&puts_lock);
 	thread_unmask_exceptions(itr_status);
 #endif
