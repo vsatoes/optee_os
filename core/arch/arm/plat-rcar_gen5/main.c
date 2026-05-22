@@ -10,13 +10,14 @@
 #include <mm/core_memprot.h>
 #include <platform_config.h>
 #include <stdint.h>
-#include <drivers/hscif.h>
+/* TODO(rcar_gen5 port): re-enable when 2af91cbdc is cherry-picked */
+#include <drivers/scif.h>
 #include <drivers/gic.h>
 #include <sm/optee_smc.h>
 #include <tee/entry_fast.h>
 #include <tee/tee_cryp_utl.h>
 
-#include "rcar_log_func.h"
+/* TODO(rcar_gen5 port): re-enable when 197b66c8f is cherry-picked */
 #include "rcar-common.h"
 
 #ifdef MEMORY1_BASE
@@ -56,9 +57,9 @@ static struct scif_uart_data console_data __nex_bss;
 uint32_t rcar_prr_value __nex_bss;
 #endif
 
-void console_init(void)
+void plat_console_init(void)
 {
-	scif_uart_init(&console_data, CONSOLE_UART_BASE);
+	scif_uart_init(&console_data, CONSOLE_UART_START);
 	register_serial_console(&console_data.chip);
 }
 
@@ -78,7 +79,8 @@ unsigned long plat_get_aslr_seed(void)
 
 void boot_primary_init_intc(void)
 {
-	gic_init(GICC_BASE, GICD_BASE);
+	/* GICv3: gicc_base_pa is unused, GICR base added by 514ed93ad */
+	gic_init(0, GICD_BASE);
 }
 
 void boot_secondary_init_intc(void)
