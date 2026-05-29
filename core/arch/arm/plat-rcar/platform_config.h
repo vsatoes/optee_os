@@ -57,6 +57,27 @@
 #define CONSOLE_UART_BASE	0xE6540000
 #endif
 
+#elif defined(CFG_RCAR_GEN5)
+
+#define GICD_BASE		0x39000000
+#define GICR_BASE		0x39080000
+/* HSCIF0 */
+#define CONSOLE_UART_BASE	0xC0710000
+
+#define TEE_RAM_SIZE		0x00300000
+
+#define TA_RAM_START            TEE_RAM_START + TEE_RAM_VA_SIZE
+#define TA_RAM_SIZE		0x01400000
+
+#define RSIPM_FW_SHMEM_BASE	0x18500000
+#define RSIPM_FW_SHMEM_SIZE	0x00100000
+
+#define PRR_BASE		0xFFF00000
+
+#ifdef CFG_WITH_LPAE
+#define MAX_XLAT_TABLES         CFG_MMAP_REGIONS
+#endif
+
 #endif	/* CFG_RCAR_GENx */
 
 #if defined(PLATFORM_FLAVOR_salvator_h3)
@@ -105,8 +126,10 @@
 
 #endif
 
+#ifndef CFG_SHMEM_START
 /* Full GlobalPlatform test suite requires TEE_SHMEM_SIZE to be at least 2MB */
 #define TEE_SHMEM_START		(TZDRAM_BASE + TZDRAM_SIZE)
-#define TEE_SHMEM_SIZE		0x100000
+#define TEE_SHMEM_SIZE          0x100000
+#endif
 
 #endif /*PLATFORM_CONFIG_H*/
