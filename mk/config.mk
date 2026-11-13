@@ -1361,6 +1361,9 @@ ifneq ($(CFG_VERAISON_ATTESTATION_PTA_TEST_KEY),y)
 $(error "CFG_VERAISON_ATTESTATION_PTA_TEST_KEY must be enabled")
 endif
 
+# CFG_DICE_PTA, when enabled, embeds the DICE PTA
+CFG_DICE_PTA ?= n
+
 # CFG_SEMIHOSTING_CONSOLE, when enabled, embeds a semihosting console driver.
 # When CFG_SEMIHOSTING_CONSOLE_FILE=NULL, OP-TEE console reads/writes
 # trace messages from/to the debug terminal of the semihosting host computer.
