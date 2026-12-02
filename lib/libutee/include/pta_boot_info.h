@@ -62,7 +62,8 @@ struct pta_boot_info {
  * Set the boot info, and seal it
  *
  * Only the REE kernel (TEE_LOGIN_REE_KERNEL), such as the bootloader, can set
- * it. Setting the same boot info again succeeds.
+ * it, or any normal world client with CFG_BOOT_INFO_PTA_SET_FROM_REE, for
+ * development only. Setting the same boot info again succeeds.
  *
  * GREEN and YELLOW need PTA_BOOT_INFO_FLAG_LOCKED and a non-zero key. ORANGE
  * needs the flag clear. Unlocked needs a zero key. RED is accepted locked or

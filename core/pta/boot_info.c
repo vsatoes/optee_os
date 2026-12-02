@@ -5,7 +5,9 @@
 
 #include <assert.h>
 #include <compiler.h>
+#include <config.h>
 #include <ctype.h>
+#include <inttypes.h>
 #include <kernel/panic.h>
 #include <kernel/pseudo_ta.h>
 #include <kernel/tee_ta_manager.h>
@@ -15,6 +17,7 @@
 #include <string.h>
 #include <tee_api_defines.h>
 #include <tee_api_defines_extensions.h>
+#include <trace.h>
 #include <util.h>
 
 #define PTA_NAME "boot_info.pta"
@@ -47,7 +50,20 @@ static uint32_t caller_login(void)
 
 static bool caller_can_set(void)
 {
-	return caller_login() == TEE_LOGIN_REE_KERNEL;
+	uint32_t login = caller_login();
+
+	if (login == TEE_LOGIN_REE_KERNEL)
+		return true;
+
+	/* Development only, see CFG_BOOT_INFO_PTA_SET_FROM_REE */
+	if (IS_ENABLED(CFG_BOOT_INFO_PTA_SET_FROM_REE) &&
+	    login != TEE_LOGIN_TRUSTED_APP) {
+		IMSG("Boot info set from the normal world, login %#" PRIx32,
+		     login);
+		return true;
+	}
+
+	return false;
 }
 
 static bool ta_is_allowed(const TEE_UUID *uuid)

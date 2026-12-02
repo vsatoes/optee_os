@@ -1374,6 +1374,13 @@ ifeq ($(CFG_BOOT_INFO_PTA)-$(strip $(CFG_BOOT_INFO_PTA_TA_UUIDS)),y-)
 $(error CFG_BOOT_INFO_PTA requires CFG_BOOT_INFO_PTA_TA_UUIDS)
 endif
 
+# CFG_BOOT_INFO_PTA_SET_FROM_REE, development only: any normal world client,
+# not only the REE kernel, can set the boot info, e.g. from Android before the
+# bootloader does. Never enable it in production: Android could then set its
+# own Root of Trust.
+CFG_BOOT_INFO_PTA_SET_FROM_REE ?= n
+$(eval $(call cfg-depends-all,CFG_BOOT_INFO_PTA_SET_FROM_REE,CFG_BOOT_INFO_PTA CFG_INSECURE))
+
 # CFG_SEMIHOSTING_CONSOLE, when enabled, embeds a semihosting console driver.
 # When CFG_SEMIHOSTING_CONSOLE_FILE=NULL, OP-TEE console reads/writes
 # trace messages from/to the debug terminal of the semihosting host computer.
