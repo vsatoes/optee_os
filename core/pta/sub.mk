@@ -15,6 +15,7 @@ srcs-$(CFG_HWRNG_PTA) += hwrng.c
 srcs-$(CFG_RTC_PTA) += rtc.c
 srcs-$(CFG_WIDEVINE_PTA) += widevine.c
 srcs-$(CFG_DICE_PTA) += dice.c
+srcs-$(CFG_BOOT_INFO_PTA) += boot_info.c
 
 subdirs-y += bcm
 subdirs-y += stm32mp
