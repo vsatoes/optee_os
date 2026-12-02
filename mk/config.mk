@@ -1364,6 +1364,16 @@ endif
 # CFG_DICE_PTA, when enabled, embeds the DICE PTA
 CFG_DICE_PTA ?= n
 
+# CFG_BOOT_INFO_PTA, when enabled, embeds the boot info PTA, which holds the
+# Root of Trust that the bootloader passes to the Android KeyMint TA.
+# CFG_BOOT_INFO_PTA_TA_UUIDS lists, separated by spaces, the UUIDs of the TAs
+# that can get it.
+CFG_BOOT_INFO_PTA ?= n
+CFG_BOOT_INFO_PTA_TA_UUIDS ?=
+ifeq ($(CFG_BOOT_INFO_PTA)-$(strip $(CFG_BOOT_INFO_PTA_TA_UUIDS)),y-)
+$(error CFG_BOOT_INFO_PTA requires CFG_BOOT_INFO_PTA_TA_UUIDS)
+endif
+
 # CFG_SEMIHOSTING_CONSOLE, when enabled, embeds a semihosting console driver.
 # When CFG_SEMIHOSTING_CONSOLE_FILE=NULL, OP-TEE console reads/writes
 # trace messages from/to the debug terminal of the semihosting host computer.
