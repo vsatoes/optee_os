@@ -5,6 +5,8 @@
 
 #include <assert.h>
 #include <compiler.h>
+#include <config.h>
+#include <inttypes.h>
 #include <kernel/panic.h>
 #include <kernel/pseudo_ta.h>
 #include <kernel/tee_ta_manager.h>
@@ -13,6 +15,7 @@
 #include <string.h>
 #include <tee_api_defines.h>
 #include <tee_api_defines_extensions.h>
+#include <trace.h>
 #include <util.h>
 
 #define PTA_NAME "boot_info.pta"
@@ -94,9 +97,14 @@ static TEE_Result open_session(uint32_t param_types __unused,
 		if (!memcmp(&s->clnt_id.uuid, &keymint_uuid,
 			    sizeof(keymint_uuid)))
 			return TEE_SUCCESS;
-		fallthrough;
-	default:
 		break;
+	default:
+		/* Other normal world clients: development only */
+		if (IS_ENABLED(CFG_BOOT_INFO_PTA_SET_FROM_REE)) {
+			IMSG("Boot info session from the normal world, login %#"
+			     PRIx32, login);
+			return TEE_SUCCESS;
+		}
 	}
 
 	return TEE_ERROR_ACCESS_DENIED;

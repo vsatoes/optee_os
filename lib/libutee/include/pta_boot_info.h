@@ -21,8 +21,8 @@
  * it, each guest has its own boot info, sealed until the guest is destroyed.
  *
  * Only the REE kernel, to set it, and the KeyMint TA, to get it, can open a
- * session: opening one from another client fails with
- * TEE_ERROR_ACCESS_DENIED.
+ * session, or any normal world client with CFG_BOOT_INFO_PTA_SET_FROM_REE:
+ * opening one from another client fails with TEE_ERROR_ACCESS_DENIED.
  */
 #define PTA_BOOT_INFO_UUID { 0x3d7b7b84, 0xe9e4, 0x4e20, \
 		{ 0xb8, 0xce, 0x37, 0x53, 0x8c, 0xdc, 0x40, 0x45 } }
@@ -70,7 +70,8 @@ struct pta_boot_info {
  * Set the boot info, and seal it
  *
  * Only the REE kernel (TEE_LOGIN_REE_KERNEL), such as the bootloader, can set
- * it. Setting the same boot info again succeeds.
+ * it, or any normal world client with CFG_BOOT_INFO_PTA_SET_FROM_REE, for
+ * development only. Setting the same boot info again succeeds.
  *
  * GREEN and YELLOW need PTA_BOOT_INFO_FLAG_LOCKED and a non-zero key. ORANGE
  * needs the flag clear. Unlocked needs a zero key. RED is accepted locked or
